@@ -15,9 +15,9 @@ body {
     display:flex;
     justify-content:center;
     align-items:center;
-    height:100vh;
+    min-height:100vh; /* Correction mobile */
     text-align:center;
-    overflow:hidden;
+    overflow-x:hidden; /* Empêche le zoom horizontal */
 }
 
 /* Effet de scan lumineux */
@@ -43,6 +43,7 @@ body {
     background:rgba(0,0,0,0.4);
     animation:glowPulse 2s infinite;
     max-width:600px;
+    margin:20px; /* Correction mobile */
 }
 
 @keyframes glowPulse {
@@ -127,6 +128,40 @@ p {
     margin:8px 0;
     opacity:0.85;
     font-size:16px;
+}
+
+/* 📱 Responsive mobile */
+@media (max-width: 480px) {
+
+    h1 {
+        font-size:28px;
+    }
+
+    p {
+        font-size:16px;
+    }
+
+    #status {
+        font-size:15px;
+    }
+
+    .loader {
+        width:45px;
+        height:45px;
+        border-width:5px;
+    }
+
+    .container {
+        padding:25px;
+    }
+
+    .infos {
+        padding:15px;
+    }
+
+    .infos li {
+        font-size:14px;
+    }
 }
 </style>
 </head>

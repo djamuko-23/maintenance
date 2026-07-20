@@ -166,9 +166,36 @@ p {
 </style>
 </head>
 
+    <script>
+// URL à tester (ton Raspberry Pi via Cloudflare)
+const serverURL = "https://dj-amuko.fr/status.txt";
+
+// Fonction de test
+function checkServer() {
+    fetch(serverURL, { cache: "no-store" })
+        .then(response => {
+            if (response.ok) {
+                // Le serveur répond → redirection automatique
+                window.location.href = "https://dj-amuko.fr";
+            }
+        })
+        .catch(() => {
+            // Le serveur ne répond pas → on reste sur la page de maintenance
+            console.log("Serveur hors ligne, maintenance affichée.");
+        });
+}
+
+// Test toutes les 10 secondes
+setInterval(checkServer, 10000);
+
+// Premier test immédiat
+checkServer();
+</script>
+
+
 <body>
 
-<div class="scan"></div>
+    <div class="scan"></div>
 
 <div class="container">
     <h1>🚧 Maintenance en cours 🚧</h1>

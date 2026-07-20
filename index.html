@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Site en maintenance</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin:0;
+    padding:0;
+    background:#0a0014;
+    font-family:Arial, sans-serif;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    text-align:center;
+    overflow:hidden;
+}
+
+/* Effet de scan lumineux */
+.scan {
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:linear-gradient(0deg, transparent, rgba(255,0,255,0.15), transparent);
+    animation:scanMove 4s linear infinite;
+}
+@keyframes scanMove {
+    0% { transform:translateY(-100%); }
+    100% { transform:translateY(100%); }
+}
+
+.container {
+    padding:40px;
+    border:2px solid #ff00ff;
+    border-radius:15px;
+    box-shadow:0 0 25px #ff00ff;
+    background:rgba(0,0,0,0.4);
+    animation:glowPulse 2s infinite;
+}
+
+@keyframes glowPulse {
+    0% { box-shadow:0 0 20px #ff00ff; }
+    50% { box-shadow:0 0 40px #ff00ff; }
+    100% { box-shadow:0 0 20px #ff00ff; }
+}
+
+h1 {
+    font-size:40px;
+    color:#ff00ff;
+    text-shadow:0 0 15px #ff00ff;
+    animation:titleGlow 2s infinite;
+}
+
+@keyframes titleGlow {
+    0% { text-shadow:0 0 15px #ff00ff; }
+    50% { text-shadow:0 0 30px #ff00ff; }
+    100% { text-shadow:0 0 15px #ff00ff; }
+}
+
+p {
+    font-size:20px;
+    margin-top:20px;
+    opacity:0.9;
+}
+
+/* Loader */
+.loader {
+    margin:30px auto 0;
+    width:60px;
+    height:60px;
+    border:6px solid #ff00ff;
+    border-top:6px solid transparent;
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform:rotate(360deg); }
+}
+
+/* Texte animé */
+#status {
+    margin-top:20px;
+    font-size:18px;
+    color:#ffb3ff;
+    opacity:0.8;
+    animation:fadeText 2s infinite;
+}
+
+@keyframes fadeText {
+    0% { opacity:0.3; }
+    50% { opacity:1; }
+    100% { opacity:0.3; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="scan"></div>
+
+<div class="container">
+    <h1>🚧 Maintenance en cours 🚧</h1>
+
+    <p>DJ AMUKO prépare une mise à jour qui va envoyer du lourd 🔥<br>
+    Revenez dans quelques instants.</p>
+
+    <div class="loader"></div>
+
+    <div id="status">Chargement des nouveaux modules...</div>
+</div>
+
+</body>
+</html>

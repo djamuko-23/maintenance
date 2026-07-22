@@ -1,265 +1,263 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<title>Site en maintenance</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <title>DJ AMUKO – Site en maintenance</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
-body {
-    margin:0;
-    padding:0;
-    background:#0a0014;
-    font-family:Arial, sans-serif;
-    color:white;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    min-height:100vh; /* Correction mobile */
-    text-align:center;
-    overflow-x:hidden; /* Empêche le zoom horizontal */
-}
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #0a0014;
+            font-family: Arial, sans-serif;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            overflow-x: hidden;
+            position: relative;
+        }
 
-/* Effet de scan lumineux */
-.scan {
-    position:absolute;
-    top:0;
-    left:0;
-    width:100%;
-    height:100%;
-    background:linear-gradient(0deg, transparent, rgba(255,0,255,0.15), transparent);
-    animation:scanMove 4s linear infinite;
-}
-@keyframes scanMove {
-    0% { transform:translateY(-100%); }
-    100% { transform:translateY(100%); }
-}
+        /* Effet de scan lumineux */
+        .scan {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(0deg, transparent, rgba(255, 0, 255, 0.15), transparent);
+            animation: scanMove 4s linear infinite;
+            pointer-events: none;
+        }
 
-.container {
-    padding:40px;
-    border:2px solid #ff00ff;
-    border-radius:15px;
-    box-shadow:0 0 25px #ff00ff;
-    background:rgba(0,0,0,0.4);
-    animation:glowPulse 2s infinite;
-    max-width:600px;
-    margin:20px; /* Correction mobile */
-}
+        @keyframes scanMove {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
 
-@keyframes glowPulse {
-    0% { box-shadow:0 0 20px #ff00ff; }
-    50% { box-shadow:0 0 40px #ff00ff; }
-    100% { box-shadow:0 0 20px #ff00ff; }
-}
+        .container {
+            position: relative;
+            z-index: 1;
+            padding: 40px;
+            border: 2px solid #ff00ff;
+            border-radius: 15px;
+            box-shadow: 0 0 25px #ff00ff;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            animation: glowPulse 2s infinite;
+            max-width: 600px;
+            margin: 20px;
+        }
 
-h1 {
-    font-size:40px;
-    color:#ff00ff;
-    text-shadow:0 0 15px #ff00ff;
-    animation:titleGlow 2s infinite;
-}
+        @keyframes glowPulse {
+            0% { box-shadow: 0 0 20px #ff00ff; }
+            50% { box-shadow: 0 0 40px #ff00ff; }
+            100% { box-shadow: 0 0 20px #ff00ff; }
+        }
 
-@keyframes titleGlow {
-    0% { text-shadow:0 0 15px #ff00ff; }
-    50% { text-shadow:0 0 30px #ff00ff; }
-    100% { text-shadow:0 0 15px #ff00ff; }
-}
+        h1 {
+            font-size: 40px;
+            color: #ff00ff;
+            text-shadow: 0 0 15px #ff00ff;
+            animation: titleGlow 2s infinite;
+            margin-top: 0;
+        }
 
-p {
-    font-size:20px;
-    margin-top:20px;
-    opacity:0.9;
-}
+        @keyframes titleGlow {
+            0% { text-shadow: 0 0 15px #ff00ff; }
+            50% { text-shadow: 0 0 30px #ff00ff; }
+            100% { text-shadow: 0 0 15px #ff00ff; }
+        }
 
-/* Loader */
-.loader {
-    margin:30px auto 0;
-    width:60px;
-    height:60px;
-    border:6px solid #ff00ff;
-    border-top:6px solid transparent;
-    border-radius:50%;
-    animation:spin 1s linear infinite;
-}
+        p {
+            font-size: 20px;
+            margin-top: 20px;
+            opacity: 0.9;
+            line-height: 1.4;
+        }
 
-@keyframes spin {
-    to { transform:rotate(360deg); }
-}
+        /* Encart pour la raison de la maintenance */
+        .reason-card {
+            margin-top: 25px;
+            padding: 15px 20px;
+            background: rgba(255, 0, 255, 0.1);
+            border: 1px solid #ff00ff;
+            border-left: 5px solid #00ffff;
+            border-radius: 8px;
+            text-align: left;
+            box-shadow: 0 0 10px rgba(255, 0, 255, 0.3);
+        }
 
-/* Texte animé */
-#status {
-    margin-top:20px;
-    font-size:18px;
-    color:#ffb3ff;
-    opacity:0.8;
-    animation:fadeText 2s infinite;
-}
+        .reason-title {
+            font-size: 14px;
+            text-transform: uppercase;
+            color: #00ffff;
+            font-weight: bold;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
 
-@keyframes fadeText {
-    0% { opacity:0.3; }
-    50% { opacity:1; }
-    100% { opacity:0.3; }
-}
+        #maintenance-reason {
+            font-size: 16px;
+            color: #ffffff;
+            margin: 0;
+            font-style: italic;
+        }
 
-/* Bloc d'informations */
-.infos {
-    margin-top:30px;
-    padding:20px;
-    background:rgba(255,0,255,0.05);
-    border:1px solid #ff00ff;
-    border-radius:10px;
-    box-shadow:0 0 10px #ff00ff;
-    text-align:left;
-}
+        /* Loader */
+        .loader {
+            margin: 30px auto 0;
+            width: 60px;
+            height: 60px;
+            border: 6px solid #ff00ff;
+            border-top: 6px solid transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
 
-.infos h2 {
-    color:#ff00ff;
-    margin-bottom:10px;
-    text-align:center;
-}
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
 
-.infos ul {
-    list-style:none;
-    padding:0;
-    margin:0;
-}
+        /* Texte animé */
+        #status {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #ffb3ff;
+            opacity: 0.8;
+            animation: fadeText 2s infinite;
+        }
 
-.infos li {
-    margin:8px 0;
-    opacity:0.85;
-    font-size:16px;
-}
+        @keyframes fadeText {
+            0% { opacity: 0.3; }
+            50% { opacity: 1; }
+            100% { opacity: 0.3; }
+        }
 
-/* 📱 Responsive mobile */
-@media (max-width: 480px) {
+        /* Bloc d'informations */
+        .infos {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255, 0, 255, 0.05);
+            border: 1px solid #ff00ff;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ff00ff;
+            text-align: left;
+        }
 
-    h1 {
-        font-size:28px;
-    }
+        .infos h2 {
+            color: #ff00ff;
+            margin-bottom: 10px;
+            text-align: center;
+            font-size: 22px;
+        }
 
-    p {
-        font-size:16px;
-    }
+        .infos ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
 
-    #status {
-        font-size:15px;
-    }
+        .infos li {
+            margin: 8px 0;
+            opacity: 0.85;
+            font-size: 16px;
+        }
 
-    .loader {
-        width:45px;
-        height:45px;
-        border-width:5px;
-    }
-
-    .container {
-        padding:25px;
-    }
-
-    .infos {
-        padding:15px;
-    }
-
-    .infos li {
-        font-size:14px;
-    }
-}
-</style>
+        /* Responsive mobile */
+        @media (max-width: 480px) {
+            h1 { font-size: 28px; }
+            p { font-size: 16px; }
+            #status { font-size: 15px; }
+            .loader { width: 45px; height: 45px; border-width: 5px; }
+            .container { padding: 25px; }
+            .infos { padding: 15px; }
+            .infos li { font-size: 14px; }
+        }
+    </style>
 </head>
-
-    <script>
-// URL à tester (ton Raspberry Pi via Cloudflare)
-const serverURL = "https://dj-amuko.fr/status.txt";
-
-// Fonction de test
-function checkServer() {
-    fetch(serverURL, { cache: "no-store" })
-        .then(response => {
-            if (response.ok) {
-                // Le serveur répond → redirection automatique
-                window.location.href = "https://dj-amuko.fr";
-            }
-        })
-        .catch(() => {
-            // Le serveur ne répond pas → on reste sur la page de maintenance
-            console.log("Serveur hors ligne, maintenance affichée.");
-        });
-}
-
-// Test toutes les 10 secondes
-setInterval(checkServer, 10000);
-
-// Premier test immédiat
-checkServer();
-</script>
-
-
 <body>
 
     <div class="scan"></div>
 
-<div class="container">
-    <h1>🚧 Maintenance en cours 🚧</h1>
+    <div class="container">
+        <h1>🚧 Maintenance en cours 🚧</h1>
 
-    <p>DJ AMUKO prépare une mise à jour qui va envoyer du lourd 🔥<br>
-    Revenez dans quelques instants.</p>
+        <p>DJ AMUKO prépare une mise à jour qui va envoyer du lourd 🔥<br>
+        Revenez dans quelques instants.</p>
 
-    <div class="loader"></div>
+        <!-- Dynamic Reason Block -->
+        <div class="reason-card">
+            <div class="reason-title">💡 Motif de l'intervention</div>
+            <p id="maintenance-reason">Vérification de l'état du serveur en cours...</p>
+        </div>
 
-    <div id="status">Chargement des nouveaux modules...</div>
+        <div class="loader"></div>
 
-    <div class="infos">
-        <h2>🔧 Informations</h2>
-        <p>Si vous voyez cette page, plusieurs situations sont possibles :</p>
+        <div id="status">Chargement des nouveaux modules...</div>
 
-        <ul>
-            <li>🔌 Le serveur est temporairement hors ligne</li>
-            <li>📡 Problème de connexion internet ou fibre</li>
-            <li>⚙️ Une mise à jour est en cours d’installation</li>
-            <li>🔁 Le système redémarre automatiquement</li>
-            <li>🛠 Intervention technique ou maintenance imprévue</li>
-        </ul>
+        <div class="infos">
+            <h2>🔧 Informations</h2>
+            <p style="margin-top: 0; font-size: 15px;">Si vous voyez cette page, plusieurs situations sont possibles :</p>
 
-        <p>Le service reviendra automatiquement dès que la connexion sera rétablie.</p>
+            <ul>
+                <li>🔌 Le serveur est temporairement hors ligne</li>
+                <li>📡 Problème de connexion internet ou fibre</li>
+                <li>⚙️ Une mise à jour est en cours d’installation</li>
+                <li>🔁 Le système redémarre automatiquement</li>
+                <li>🛠 Intervention technique ou maintenance imprévue</li>
+            </ul>
+
+            <p style="font-size: 14px; margin-top: 15px; text-align: center; color: #00ffff;">
+                Le service reviendra automatiquement dès que la connexion sera rétablie.
+            </p>
+        </div>
     </div>
-</div>
+
+    <script>
+        // Met ton vrai sous-domaine DuckDNS ici :
+        const JSON_URL = 'https://dj-amuko.duckdns.org/maintenance_status.json';
+        const MAIN_SITE_URL = 'https://dj-amuko.fr';
+
+        function checkMaintenance() {
+            fetch(`${JSON_URL}?_t=${Date.now()}`)
+                .then(response => {
+                    if (!response.ok) throw new Error('Serveur injoignable');
+                    return response.json();
+                })
+                .then(data => {
+                    // 1. Redirection si la maintenance est levée
+                    if (data.maintenance === false) {
+                        window.location.href = MAIN_SITE_URL;
+                    }
+
+                    // 2. Mise à jour de la raison si présente dans le JSON
+                    const reasonEl = document.getElementById('maintenance-reason');
+                    if (reasonEl) {
+                        if (data.reason && data.reason.trim() !== "") {
+                            reasonEl.textContent = data.reason;
+                        } else {
+                            reasonEl.textContent = "Ajustements et optimisations en cours.";
+                        }
+                    }
+                })
+                .catch(err => {
+                    const reasonEl = document.getElementById('maintenance-reason');
+                    if (reasonEl) {
+                        reasonEl.textContent = "Serveur hors ligne ou en cours de redémarrage...";
+                    }
+                });
+        }
+
+        // Test toutes les 5 secondes
+        setInterval(checkMaintenance, 5000);
+
+        // Test immédiat
+        checkMaintenance();
+    </script>
 
 </body>
 </html>
-
-
-<script>
-    // URL directe vers ton fichier JSON via DuckDNS
-    const JSON_URL = 'https://ton-domaine.duckdns.org/maintenance_status.json';
-    const MAIN_SITE_URL = 'https://dj-amuko.fr';
-
-    function checkMaintenance() {
-        // Le paramètre '_t' évite que le navigateur garde le JSON en cache
-        fetch(`${JSON_URL}?_t=${Date.now()}`)
-            .then(response => {
-                if (!response.ok) throw new Error('Fichier non joignable');
-                return response.json();
-            })
-            .then(data => {
-                // Si la maintenance passe à false (désactivée)
-                if (data.maintenance === false) {
-                    window.location.href = MAIN_SITE_URL;
-                }
-
-                // Optionnel : afficher la raison dynamiquement si tu as un élément HTML dédié
-                const reasonEl = document.getElementById('maintenance-reason');
-                if (reasonEl && data.reason) {
-                    reasonEl.textContent = data.reason;
-                }
-            })
-            .catch(err => {
-                // Si le Raspberry Pi redémarre ou met du temps à répondre
-                console.log('Attente du serveur...');
-            });
-    }
-
-    // Vérification toutes les 5 secondes
-    setInterval(checkMaintenance, 5000);
-
-    // Première vérification dès l'arrivée sur la page
-    checkMaintenance();
-</script>

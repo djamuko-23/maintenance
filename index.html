@@ -79,7 +79,7 @@
             line-height: 1.4;
         }
 
-        /* Encart de métadonnées Maintenance */
+        /* Encart Métadonnées */
         .reason-card {
             margin-top: 25px;
             padding: 15px 20px;
@@ -92,11 +92,7 @@
         }
 
         .meta-group {
-            margin-bottom: 12px;
-        }
-
-        .meta-group:last-child {
-            margin-bottom: 0;
+            margin: 0;
         }
 
         .reason-title {
@@ -197,12 +193,8 @@
         <p>DJ AMUKO prépare une mise à jour qui va envoyer du lourd 🔥<br>
         Revenez dans quelques instants.</p>
 
-        <!-- Encart de métadonnées -->
+        <!-- Encart Date uniquement -->
         <div class="reason-card">
-            <div class="meta-group">
-                <div class="reason-title">💡 Motif de l'intervention</div>
-                <div id="maintenance-reason" class="reason-value">Inconnu</div>
-            </div>
             <div class="meta-group">
                 <div class="reason-title">⏱️ Début de la maintenance</div>
                 <div id="maintenance-date" class="reason-value">Inconnu</div>
@@ -232,12 +224,10 @@
     </div>
 
     <script>
-        const JSON_URL = 'https://dj-amuko.duckdns.org/maintenance_status.json';
+        const JSON_URL = 'http://dj-amuko.duckdns.org/maintenance_status.json';
         const MAIN_SITE_URL = 'https://dj-amuko.fr';
 
         function checkMaintenance() {
-            // IDs corrigés pour correspondre aux éléments du HTML
-            const reasonEl = document.getElementById('maintenance-reason');
             const dateEl = document.getElementById('maintenance-date');
 
             fetch(`${JSON_URL}?_t=${Date.now()}`)
@@ -246,20 +236,13 @@
                     return response.json();
                 })
                 .then(data => {
-                    // 1. Redirection automatique si désactivée
+                    // 1. Redirection si la maintenance est désactivée
                     if (data.maintenance === false) {
                         window.location.href = MAIN_SITE_URL;
                         return;
                     }
 
-                    // 2. Affichage du motif
-                    if (data.reason && data.reason.toString().trim() !== "") {
-                        reasonEl.textContent = data.reason;
-                    } else {
-                        reasonEl.textContent = "Inconnu";
-                    }
-
-                    // 3. Affichage de la date (prend en compte updated_at, date, created_at, start_date)
+                    // 2. Affichage de la date uniquement
                     const rawDate = data.updated_at || data.date || data.created_at || data.start_date;
                     if (rawDate && rawDate.toString().trim() !== "") {
                         dateEl.textContent = rawDate;
@@ -268,8 +251,6 @@
                     }
                 })
                 .catch(err => {
-                    // En cas d'erreur de réseau ou serveur injoignable
-                    if (reasonEl) reasonEl.textContent = "Inconnu";
                     if (dateEl) dateEl.textContent = "Inconnu";
                 });
         }

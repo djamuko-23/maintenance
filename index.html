@@ -79,38 +79,6 @@
             line-height: 1.4;
         }
 
-        /* Encart Métadonnées */
-        .reason-card {
-            margin-top: 25px;
-            padding: 15px 20px;
-            background: rgba(255, 0, 255, 0.1);
-            border: 1px solid #ff00ff;
-            border-left: 5px solid #00ffff;
-            border-radius: 8px;
-            text-align: left;
-            box-shadow: 0 0 10px rgba(255, 0, 255, 0.3);
-        }
-
-        .meta-group {
-            margin: 0;
-        }
-
-        .reason-title {
-            font-size: 13px;
-            text-transform: uppercase;
-            color: #00ffff;
-            font-weight: bold;
-            letter-spacing: 1px;
-            margin-bottom: 3px;
-        }
-
-        .reason-value {
-            font-size: 16px;
-            color: #ffffff;
-            margin: 0;
-            font-weight: normal;
-        }
-
         /* Loader */
         .loader {
             margin: 30px auto 0;
@@ -193,14 +161,6 @@
         <p>DJ AMUKO prépare une mise à jour qui va envoyer du lourd 🔥<br>
         Revenez dans quelques instants.</p>
 
-        <!-- Encart Date uniquement -->
-        <div class="reason-card">
-            <div class="meta-group">
-                <div class="reason-title">⏱️ Début de la maintenance</div>
-                <div id="maintenance-date" class="reason-value">Inconnu</div>
-            </div>
-        </div>
-
         <div class="loader"></div>
 
         <div id="status">Chargement des nouveaux modules...</div>
@@ -228,37 +188,25 @@
         const MAIN_SITE_URL = 'https://dj-amuko.fr';
 
         function checkMaintenance() {
-            const dateEl = document.getElementById('maintenance-date');
-
             fetch(`${JSON_URL}?_t=${Date.now()}`)
                 .then(response => {
                     if (!response.ok) throw new Error('Erreur HTTP');
                     return response.json();
                 })
                 .then(data => {
-                    // 1. Redirection si la maintenance est désactivée
                     if (data.maintenance === false) {
                         window.location.href = MAIN_SITE_URL;
-                        return;
-                    }
-
-                    // 2. Affichage de la date uniquement
-                    const rawDate = data.updated_at || data.date || data.created_at || data.start_date;
-                    if (rawDate && rawDate.toString().trim() !== "") {
-                        dateEl.textContent = rawDate;
-                    } else {
-                        dateEl.textContent = "Inconnu";
                     }
                 })
                 .catch(err => {
-                    if (dateEl) dateEl.textContent = "Inconnu";
+                    // Serveur hors ligne ou maintenance en cours : on reste sur la page
                 });
         }
 
-        // Intervalle de 5 secondes
+        // Test toutes les 5 secondes
         setInterval(checkMaintenance, 5000);
 
-        // Premier appel immédiat
+        // Premier test immédiat
         checkMaintenance();
     </script>
 

@@ -411,39 +411,83 @@
     </div>
 
     <script>
-const JSON_URL = 'http://dj-amuko.duckdns.org/maintenance_status.json';
-const MAIN_SITE_URL = 'https://dj-amuko.fr';
-
-function checkMaintenance() {
-    // 1. Si l'URL Vercel contient déjà ?bypass, on renvoie immédiatement vers le serveur principal
-    const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.has('bypass')) {
-        window.location.href = MAIN_SITE_URL + '/?bypass';
-        return;
-    }
-
-    // 2. Vérification classique du JSON
-    fetch(`${JSON_URL}?_t=${Date.now()}`)
-        .then(response => {
-            if (!response.ok) throw new Error('Erreur HTTP');
-            return response.json();
-        })
-        .then(data => {
-            // Si la maintenance a été désactivée depuis l'admin
-            if (data.maintenance === false) {
-                window.location.href = MAIN_SITE_URL;
+        const JSON_URL = 'http://dj-amuko.duckdns.org/maintenance_status.json';
+        const MAIN_SITE_URL = 'https://dj-amuko.fr';
+ 
+        function checkMaintenance() {
+            fetch(`${JSON_URL}?_t=${Date.now()}`)
+                .then(response => {
+                    if (!response.ok) throw new Error('Erreur HTTP');
+                    return response.json();
+                })
+                .then(data => {
+                    if (data.maintenance === false) {
+                        window.location.href = MAIN_SITE_URL;
+                    }
+                })
+                .catch(err => {
+                    // Serveur hors ligne ou maintenance en cours : on reste sur la page
+                });
+        }
+ 
+        // Test toutes les 5 secondes
+        setInterval(checkMaintenance, 5000);
+ 
+        // Premier test immédiat
+        checkMaintenance();
+ 
+        // Messages de statut qui défilent en machine à écrire (purement cosmétique,
+        // n'affecte pas la logique de vérification ci-dessus)
+        const statusMessages = [
+            "Chargement des nouveaux modules...",
+            "Synchronisation des platines...",
+            "Calibrage des basses...",
+            "Connexion au serveur en cours...",
+            "Mise à jour de la playlist..."
+        ];
+ 
+        const statusEl = document.getElementById('status');
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ 
+        if (!reduceMotion) {
+            let msgIndex = 0;
+ 
+            function typeMessage(text, callback) {
+                let i = 0;
+                statusEl.textContent = '';
+                const typeInterval = setInterval(() => {
+                    statusEl.textContent = text.slice(0, i + 1);
+                    i++;
+                    if (i === text.length) {
+                        clearInterval(typeInterval);
+                        setTimeout(callback, 1800);
+                    }
+                }, 45);
             }
-        })
-        .catch(err => {
-            // Serveur hors ligne : on reste sur la page Vercel
-        });
-}
-
-// Test toutes les 5 secondes
-setInterval(checkMaintenance, 5000);
-
-// Premier test immédiat
-checkMaintenance();
+ 
+            function eraseMessage(callback) {
+                let text = statusEl.textContent;
+                const eraseInterval = setInterval(() => {
+                    text = text.slice(0, -1);
+                    statusEl.textContent = text;
+                    if (text.length === 0) {
+                        clearInterval(eraseInterval);
+                        callback();
+                    }
+                }, 25);
+            }
+ 
+            function cycleStatus() {
+                typeMessage(statusMessages[msgIndex], () => {
+                    eraseMessage(() => {
+                        msgIndex = (msgIndex + 1) % statusMessages.length;
+                        cycleStatus();
+                    });
+                });
+            }
+ 
+            cycleStatus();
+        }
     </script>
 
 </body>

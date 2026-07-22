@@ -227,14 +227,39 @@ checkServer();
 </html>
 
 
-// Récupère la raison depuis le Pi
-fetch('http://dj-amuko.duckdns.org/maintenance_status.json')
-  .then(response => response.json())
-  .then(data => {
-    if (data.reason) {
-      document.getElementById('maintenance-reason').innerText = data.reason;
+<script>
+    // URL directe vers ton fichier JSON via DuckDNS
+    const JSON_URL = 'https://ton-domaine.duckdns.org/maintenance_status.json';
+    const MAIN_SITE_URL = 'https://dj-amuko.fr';
+
+    function checkMaintenance() {
+        // Le paramètre '_t' évite que le navigateur garde le JSON en cache
+        fetch(`${JSON_URL}?_t=${Date.now()}`)
+            .then(response => {
+                if (!response.ok) throw new Error('Fichier non joignable');
+                return response.json();
+            })
+            .then(data => {
+                // Si la maintenance passe à false (désactivée)
+                if (data.maintenance === false) {
+                    window.location.href = MAIN_SITE_URL;
+                }
+
+                // Optionnel : afficher la raison dynamiquement si tu as un élément HTML dédié
+                const reasonEl = document.getElementById('maintenance-reason');
+                if (reasonEl && data.reason) {
+                    reasonEl.textContent = data.reason;
+                }
+            })
+            .catch(err => {
+                // Si le Raspberry Pi redémarre ou met du temps à répondre
+                console.log('Attente du serveur...');
+            });
     }
-  })
-  .catch(() => {
-    document.getElementById('maintenance-reason').innerText = "Raison non spécifiée";
-  });
+
+    // Vérification toutes les 5 secondes
+    setInterval(checkMaintenance, 5000);
+
+    // Première vérification dès l'arrivée sur la page
+    checkMaintenance();
+</script>

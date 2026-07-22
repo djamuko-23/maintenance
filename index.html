@@ -225,3 +225,16 @@ checkServer();
 
 </body>
 </html>
+
+
+// Récupère la raison depuis le Pi
+fetch('http://dj-amuko.duckdns.org/maintenance_status.json')
+  .then(response => response.json())
+  .then(data => {
+    if (data.reason) {
+      document.getElementById('maintenance-reason').innerText = data.reason;
+    }
+  })
+  .catch(() => {
+    document.getElementById('maintenance-reason').innerText = "Raison non spécifiée";
+  });

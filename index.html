@@ -1,185 +1,412 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <title>DJ AMUKO – Site en maintenance</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<title>DJ AMUKO – Site en maintenance</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <style>
-        body {
-            margin: 0;
-            padding: 0;
-            background: #0a0014;
-            font-family: Arial, sans-serif;
-            color: white;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            text-align: center;
-            overflow-x: hidden;
-            position: relative;
-        }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Monoton&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-        /* Effet de scan lumineux */
-        .scan {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(0deg, transparent, rgba(255, 0, 255, 0.15), transparent);
-            animation: scanMove 4s linear infinite;
-            pointer-events: none;
-        }
+<style>
+    :root{
+        --bg:#0a0014;
+        --bg2:#160022;
+        --magenta:#ff2fd6;
+        --cyan:#00e5ff;
+        --violet:#7b2ff7;
+        --ink:#f5f0ff;
+        --ink-dim:#c9b8de;
+    }
 
-        @keyframes scanMove {
-            0% { transform: translateY(-100%); }
-            100% { transform: translateY(100%); }
-        }
+    *{ box-sizing:border-box; }
 
-        .container {
-            position: relative;
-            z-index: 1;
-            padding: 40px;
-            border: 2px solid #ff00ff;
-            border-radius: 15px;
-            box-shadow: 0 0 25px #ff00ff;
-            background: rgba(0, 0, 0, 0.6);
-            backdrop-filter: blur(5px);
-            animation: glowPulse 2s infinite;
-            max-width: 600px;
-            margin: 20px;
-        }
+    html,body{ margin:0; padding:0; }
 
-        @keyframes glowPulse {
-            0% { box-shadow: 0 0 20px #ff00ff; }
-            50% { box-shadow: 0 0 40px #ff00ff; }
-            100% { box-shadow: 0 0 20px #ff00ff; }
-        }
+    body{
+        background:
+            radial-gradient(ellipse at 20% 15%, rgba(123,47,247,0.35), transparent 55%),
+            radial-gradient(ellipse at 85% 85%, rgba(255,47,214,0.25), transparent 55%),
+            var(--bg);
+        background-size: 200% 200%, 200% 200%, auto;
+        animation: bgDrift 18s ease-in-out infinite;
+        font-family:'Space Grotesk', Arial, sans-serif;
+        color: var(--ink);
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        min-height:100vh;
+        text-align:center;
+        overflow-x:hidden;
+        position:relative;
+    }
 
-        h1 {
-            font-size: 40px;
-            color: #ff00ff;
-            text-shadow: 0 0 15px #ff00ff;
-            animation: titleGlow 2s infinite;
-            margin-top: 0;
-        }
+    @keyframes bgDrift{
+        0%,100%{ background-position: 0% 0%, 100% 100%, center; }
+        50%{ background-position: 30% 20%, 70% 80%, center; }
+    }
 
-        @keyframes titleGlow {
-            0% { text-shadow: 0 0 15px #ff00ff; }
-            50% { text-shadow: 0 0 30px #ff00ff; }
-            100% { text-shadow: 0 0 15px #ff00ff; }
-        }
+    /* Ambient floating light particles */
+    .particle{
+        position:absolute;
+        bottom:-20px;
+        width:6px;
+        height:6px;
+        border-radius:50%;
+        background: var(--cyan);
+        box-shadow:0 0 8px var(--cyan), 0 0 16px var(--cyan);
+        opacity:0;
+        animation: particleFloat 9s ease-in infinite;
+    }
+    .particle:nth-child(1){ left:8%;  background:var(--magenta); box-shadow:0 0 8px var(--magenta),0 0 16px var(--magenta); animation-delay:0s;   animation-duration:11s; }
+    .particle:nth-child(2){ left:22%; animation-delay:2.4s; animation-duration:8s; }
+    .particle:nth-child(3){ left:68%; background:var(--violet); box-shadow:0 0 8px var(--violet),0 0 16px var(--violet); animation-delay:1.1s; animation-duration:10s; }
+    .particle:nth-child(4){ left:80%; animation-delay:4s;   animation-duration:9s; }
+    .particle:nth-child(5){ left:45%; background:var(--magenta); box-shadow:0 0 8px var(--magenta),0 0 16px var(--magenta); animation-delay:3s; animation-duration:12s; }
 
-        p {
-            font-size: 20px;
-            margin-top: 20px;
-            opacity: 0.9;
-            line-height: 1.4;
-        }
+    @keyframes particleFloat{
+        0%{ transform: translateY(0) translateX(0); opacity:0; }
+        10%{ opacity:0.85; }
+        50%{ transform: translateY(-52vh) translateX(15px); }
+        90%{ opacity:0.5; }
+        100%{ transform: translateY(-100vh) translateX(-10px); opacity:0; }
+    }
 
-        /* Loader */
-        .loader {
-            margin: 30px auto 0;
-            width: 60px;
-            height: 60px;
-            border: 6px solid #ff00ff;
-            border-top: 6px solid transparent;
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-        }
+    /* Scanning light sweep */
+    .scan{
+        position:absolute;
+        top:0; left:0;
+        width:100%; height:100%;
+        background: linear-gradient(0deg, transparent, rgba(0,229,255,0.10), transparent);
+        animation: scanMove 4s linear infinite;
+        pointer-events:none;
+    }
+    @keyframes scanMove{
+        0%{ transform: translateY(-100%); }
+        100%{ transform: translateY(100%); }
+    }
 
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
+    .container{
+        position:relative;
+        z-index:1;
+        padding:44px 40px 36px;
+        border:2px solid var(--magenta);
+        border-radius:18px;
+        box-shadow: 0 0 25px rgba(255,47,214,0.55), 0 0 60px rgba(123,47,247,0.25);
+        background: rgba(10,0,20,0.65);
+        backdrop-filter: blur(6px);
+        animation: glowPulse 2.6s ease-in-out infinite;
+        max-width:600px;
+        margin:20px;
+    }
 
-        /* Texte animé */
-        #status {
-            margin-top: 20px;
-            font-size: 18px;
-            color: #ffb3ff;
-            opacity: 0.8;
-            animation: fadeText 2s infinite;
-        }
+    @keyframes glowPulse{
+        0%,100%{ box-shadow:0 0 20px rgba(255,47,214,0.5), 0 0 50px rgba(123,47,247,0.2); }
+        50%{ box-shadow:0 0 42px rgba(255,47,214,0.85), 0 0 80px rgba(123,47,247,0.4); }
+    }
 
-        @keyframes fadeText {
-            0% { opacity: 0.3; }
-            50% { opacity: 1; }
-            100% { opacity: 0.3; }
-        }
+    .eyebrow{
+        font-family:'JetBrains Mono', monospace;
+        font-size:12px;
+        letter-spacing:4px;
+        color: var(--cyan);
+        opacity:0.8;
+        text-transform:uppercase;
+        margin-bottom:6px;
+    }
 
-        /* Bloc d'informations */
-        .infos {
-            margin-top: 30px;
-            padding: 20px;
-            background: rgba(255, 0, 255, 0.05);
-            border: 1px solid #ff00ff;
-            border-radius: 10px;
-            box-shadow: 0 0 10px #ff00ff;
-            text-align: left;
-        }
+    h1{
+        font-family:'Monoton', cursive;
+        font-weight:400;
+        font-size:44px;
+        letter-spacing:2px;
+        color:var(--magenta);
+        margin:6px 0 4px;
+        animation: neonFlicker 3.4s infinite;
+    }
 
-        .infos h2 {
-            color: #ff00ff;
-            margin-bottom: 10px;
-            text-align: center;
-            font-size: 22px;
+    @keyframes neonFlicker{
+        0%, 3%, 6%, 100%{
+            text-shadow: 0 0 8px var(--magenta), 0 0 20px var(--magenta), 0 0 40px var(--violet);
+            opacity:1;
         }
+        4%{ opacity:0.4; text-shadow:none; }
+        5%{ opacity:1; text-shadow:0 0 8px var(--magenta), 0 0 20px var(--magenta); }
+        62%{ opacity:1; }
+        63%{ opacity:0.5; text-shadow:none; }
+        64%{ opacity:1; text-shadow:0 0 10px var(--magenta), 0 0 24px var(--magenta), 0 0 44px var(--violet); }
+    }
 
-        .infos ul {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
+    .tagline{
+        font-size:17px;
+        color:var(--ink-dim);
+        line-height:1.5;
+        margin:10px 0 0;
+    }
 
-        .infos li {
-            margin: 8px 0;
-            opacity: 0.85;
-            font-size: 16px;
-        }
+    /* Vinyl loader */
+    .loader-stage{
+        position:relative;
+        width:132px;
+        height:132px;
+        margin:30px auto 6px;
+    }
 
-        /* Responsive mobile */
-        @media (max-width: 480px) {
-            h1 { font-size: 28px; }
-            p { font-size: 16px; }
-            #status { font-size: 15px; }
-            .loader { width: 45px; height: 45px; border-width: 5px; }
-            .container { padding: 25px; }
-            .infos { padding: 15px; }
-            .infos li { font-size: 14px; }
+    .tonearm-base{
+        position:absolute;
+        top:-4px; right:2px;
+        width:12px; height:12px;
+        border-radius:50%;
+        background: radial-gradient(circle, #444 0%, #111 80%);
+        box-shadow:0 0 6px rgba(0,0,0,0.8);
+        z-index:3;
+    }
+
+    .tonearm{
+        position:absolute;
+        top:1px; right:7px;
+        width:76px; height:5px;
+        background: linear-gradient(90deg, #ddd, #888);
+        border-radius:3px;
+        transform-origin: 100% 50%;
+        transform: rotate(-24deg);
+        animation: tonearmMove 6s ease-in-out infinite;
+        z-index:2;
+        box-shadow:0 2px 4px rgba(0,0,0,0.6);
+    }
+    .tonearm::before{
+        content:"";
+        position:absolute;
+        left:-4px; top:-3px;
+        width:11px; height:11px;
+        border-radius:3px;
+        background: var(--cyan);
+        box-shadow:0 0 6px var(--cyan);
+    }
+
+    @keyframes tonearmMove{
+        0%, 55%{ transform: rotate(-24deg); }
+        65%, 92%{ transform: rotate(-3deg); }
+        100%{ transform: rotate(-24deg); }
+    }
+
+    .vinyl{
+        width:132px; height:132px;
+        border-radius:50%;
+        background:
+            repeating-radial-gradient(circle at center,
+                #0d0016 0px, #0d0016 2px,
+                #1c0027 3px, #1c0027 4px);
+        box-shadow:
+            0 0 22px rgba(255,47,214,0.45),
+            inset 0 0 18px rgba(0,0,0,0.85);
+        animation: vinylSpin 2.8s linear infinite;
+        position:relative;
+    }
+
+    @keyframes vinylSpin{
+        from{ transform:rotate(0deg); }
+        to{ transform:rotate(360deg); }
+    }
+
+    .vinyl-label{
+        position:absolute;
+        top:50%; left:50%;
+        transform:translate(-50%,-50%);
+        width:46px; height:46px;
+        border-radius:50%;
+        background: radial-gradient(circle at 35% 35%, var(--magenta), var(--violet) 75%);
+        box-shadow:0 0 12px var(--magenta);
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        font-family:'JetBrains Mono', monospace;
+        font-size:7px;
+        letter-spacing:1px;
+        color:#fff;
+        text-align:center;
+        padding:2px;
+    }
+
+    .vinyl-hole{
+        position:absolute;
+        top:50%; left:50%;
+        transform:translate(-50%,-50%);
+        width:6px; height:6px;
+        background:var(--bg);
+        border-radius:50%;
+    }
+
+    /* Equalizer */
+    .eq{
+        display:flex;
+        gap:5px;
+        justify-content:center;
+        align-items:flex-end;
+        height:26px;
+        margin:18px 0 4px;
+    }
+    .eq span{
+        width:5px;
+        border-radius:3px;
+        background: linear-gradient(to top, var(--violet), var(--magenta) 55%, var(--cyan));
+        animation: eqBounce ease-in-out infinite;
+    }
+    .eq span:nth-child(1){ height:40%; animation-duration:0.9s; animation-delay:0s; }
+    .eq span:nth-child(2){ height:80%; animation-duration:1.1s; animation-delay:0.15s; }
+    .eq span:nth-child(3){ height:55%; animation-duration:0.7s; animation-delay:0.05s; }
+    .eq span:nth-child(4){ height:100%; animation-duration:1.3s; animation-delay:0.3s; }
+    .eq span:nth-child(5){ height:60%; animation-duration:0.85s; animation-delay:0.2s; }
+    .eq span:nth-child(6){ height:35%; animation-duration:1s; animation-delay:0.1s; }
+    .eq span:nth-child(7){ height:70%; animation-duration:0.95s; animation-delay:0.25s; }
+
+    @keyframes eqBounce{
+        0%,100%{ transform:scaleY(0.4); }
+        50%{ transform:scaleY(1); }
+    }
+
+    .status-line{
+        margin-top:16px;
+        font-family:'JetBrains Mono', monospace;
+        font-size:14.5px;
+        color:var(--cyan);
+        opacity:0.9;
+        min-height:20px;
+        letter-spacing:0.3px;
+    }
+    .cursor{
+        display:inline-block;
+        margin-left:2px;
+        animation: cursorBlink 1s step-end infinite;
+        color:var(--cyan);
+    }
+    @keyframes cursorBlink{
+        0%,100%{ opacity:1; }
+        50%{ opacity:0; }
+    }
+
+    /* Info block */
+    .infos{
+        margin-top:28px;
+        padding:20px 22px;
+        background: rgba(255,47,214,0.05);
+        border:1px solid rgba(255,47,214,0.5);
+        border-radius:12px;
+        box-shadow: 0 0 12px rgba(255,47,214,0.25);
+        text-align:left;
+    }
+
+    .infos h2{
+        color:var(--magenta);
+        margin:0 0 12px;
+        text-align:center;
+        font-size:20px;
+        font-family:'Space Grotesk', sans-serif;
+        font-weight:700;
+        letter-spacing:0.5px;
+    }
+
+    .infos > p{
+        margin:0 0 10px;
+        font-size:14.5px;
+        color:var(--ink-dim);
+        text-align:center;
+    }
+
+    .infos ul{
+        list-style:none;
+        padding:0;
+        margin:0;
+    }
+
+    .infos li{
+        margin:9px 0;
+        font-size:15px;
+        color:var(--ink);
+        opacity:0.9;
+        display:flex;
+        align-items:center;
+        gap:8px;
+    }
+
+    .infos .foot{
+        font-size:13.5px;
+        margin-top:16px;
+        margin-bottom:0;
+        text-align:center;
+        color:var(--cyan);
+    }
+
+    @media (max-width:480px){
+        h1{ font-size:30px; }
+        .tagline{ font-size:15px; }
+        .loader-stage{ width:104px; height:104px; margin-top:22px; }
+        .vinyl{ width:104px; height:104px; }
+        .vinyl-label{ width:38px; height:38px; font-size:6px; }
+        .tonearm{ width:62px; right:4px; }
+        .container{ padding:30px 22px 26px; }
+        .infos{ padding:16px; }
+        .infos li{ font-size:13.5px; }
+        .status-line{ font-size:13px; }
+    }
+
+    @media (prefers-reduced-motion: reduce){
+        *, *::before, *::after{
+            animation:none !important;
         }
-    </style>
+        .container{ box-shadow:0 0 25px rgba(255,47,214,0.55); }
+        h1{ text-shadow:0 0 15px var(--magenta); opacity:1; }
+        .tonearm{ transform:rotate(-3deg); }
+        .eq span{ transform:scaleY(0.7); }
+    }
+</style>
 </head>
 <body>
+
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
 
     <div class="scan"></div>
 
     <div class="container">
-        <h1>🚧 Maintenance en cours 🚧</h1>
+        <div class="eyebrow">En coulisses</div>
+        <h1>DJ AMUKO</h1>
 
-        <p>DJ AMUKO prépare une mise à jour qui va envoyer du lourd 🔥<br>
+        <p class="tagline">Le site prépare une mise à jour qui va envoyer du lourd 🔥<br>
         Revenez dans quelques instants.</p>
 
-        <div class="loader"></div>
+        <div class="loader-stage">
+            <div class="tonearm-base"></div>
+            <div class="tonearm"></div>
+            <div class="vinyl">
+                <div class="vinyl-label">DJ<br>AMUKO</div>
+                <div class="vinyl-hole"></div>
+            </div>
+        </div>
 
-        <div id="status">Chargement des nouveaux modules...</div>
+        <div class="eq">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <div class="status-line"><span id="status">Chargement des nouveaux modules...</span><span class="cursor">_</span></div>
 
         <div class="infos">
             <h2>🔧 Informations</h2>
-            <p style="margin-top: 0; font-size: 15px;">Si vous voyez cette page, plusieurs situations sont possibles :</p>
+            <p>Si vous voyez cette page, plusieurs situations sont possibles :</p>
 
             <ul>
                 <li>🔌 Le serveur est temporairement hors ligne</li>
                 <li>📡 Problème de connexion internet ou fibre</li>
-                <li>⚙️ Une mise à jour est en cours d’installation</li>
+                <li>⚙️ Une mise à jour est en cours d'installation</li>
                 <li>🔁 Le système redémarre automatiquement</li>
                 <li>🛠 Intervention technique ou maintenance imprévue</li>
             </ul>
 
-            <p style="font-size: 14px; margin-top: 15px; text-align: center; color: #00ffff;">
-                Le service reviendra automatiquement dès que la connexion sera rétablie.
-            </p>
+            <p class="foot">Le service reviendra automatiquement dès que la connexion sera rétablie.</p>
         </div>
     </div>
 
@@ -208,6 +435,59 @@
 
         // Premier test immédiat
         checkMaintenance();
+
+        // Messages de statut qui défilent en machine à écrire (purement cosmétique,
+        // n'affecte pas la logique de vérification ci-dessus)
+        const statusMessages = [
+            "Chargement des nouveaux modules...",
+            "Synchronisation des platines...",
+            "Calibrage des basses...",
+            "Connexion au serveur en cours...",
+            "Mise à jour de la playlist..."
+        ];
+
+        const statusEl = document.getElementById('status');
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (!reduceMotion) {
+            let msgIndex = 0;
+
+            function typeMessage(text, callback) {
+                let i = 0;
+                statusEl.textContent = '';
+                const typeInterval = setInterval(() => {
+                    statusEl.textContent = text.slice(0, i + 1);
+                    i++;
+                    if (i === text.length) {
+                        clearInterval(typeInterval);
+                        setTimeout(callback, 1800);
+                    }
+                }, 45);
+            }
+
+            function eraseMessage(callback) {
+                let text = statusEl.textContent;
+                const eraseInterval = setInterval(() => {
+                    text = text.slice(0, -1);
+                    statusEl.textContent = text;
+                    if (text.length === 0) {
+                        clearInterval(eraseInterval);
+                        callback();
+                    }
+                }, 25);
+            }
+
+            function cycleStatus() {
+                typeMessage(statusMessages[msgIndex], () => {
+                    eraseMessage(() => {
+                        msgIndex = (msgIndex + 1) % statusMessages.length;
+                        cycleStatus();
+                    });
+                });
+            }
+
+            cycleStatus();
+        }
     </script>
 
 </body>

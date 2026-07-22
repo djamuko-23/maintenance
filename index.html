@@ -197,7 +197,7 @@
         <p>DJ AMUKO prépare une mise à jour qui va envoyer du lourd 🔥<br>
         Revenez dans quelques instants.</p>
 
-        <!-- Bloc dynamiquement mis à jour depuis le JSON -->
+        <!-- Encart de métadonnées -->
         <div class="reason-card">
             <div class="meta-group">
                 <div class="reason-title">💡 Motif de l'intervention</div>
@@ -232,13 +232,13 @@
     </div>
 
     <script>
-        // Remplace par ton sous-domaine DuckDNS :
         const JSON_URL = 'http://dj-amuko.duckdns.org/maintenance_status.json';
         const MAIN_SITE_URL = 'https://dj-amuko.fr';
 
         function checkMaintenance() {
-            const reasonEl = document.getElementById('reason');
-            const dateEl = document.getElementById('date');
+            // IDs corrigés pour correspondre aux éléments du HTML
+            const reasonEl = document.getElementById('maintenance-reason');
+            const dateEl = document.getElementById('maintenance-date');
 
             fetch(`${JSON_URL}?_t=${Date.now()}`)
                 .then(response => {
@@ -252,16 +252,15 @@
                         return;
                     }
 
-                    // 2. Affichage de la RAISON brute exacte
+                    // 2. Affichage du motif
                     if (data.reason && data.reason.toString().trim() !== "") {
                         reasonEl.textContent = data.reason;
                     } else {
                         reasonEl.textContent = "Inconnu";
                     }
 
-                    // 3. Affichage de la DATE
-                    // Compatible si tu stockes la date dans 'date', 'created_at', ou 'start_date'
-                    const rawDate = data.date || data.created_at || data.start_date;
+                    // 3. Affichage de la date (prend en compte updated_at, date, created_at, start_date)
+                    const rawDate = data.updated_at || data.date || data.created_at || data.start_date;
                     if (rawDate && rawDate.toString().trim() !== "") {
                         dateEl.textContent = rawDate;
                     } else {
@@ -269,7 +268,7 @@
                     }
                 })
                 .catch(err => {
-                    // Si le serveur est hors-ligne ou inaccessible -> Affiche Inconnu
+                    // En cas d'erreur de réseau ou serveur injoignable
                     if (reasonEl) reasonEl.textContent = "Inconnu";
                     if (dateEl) dateEl.textContent = "Inconnu";
                 });

@@ -237,8 +237,8 @@
         const MAIN_SITE_URL = 'https://dj-amuko.fr';
 
         function checkMaintenance() {
-            const reasonEl = document.getElementById('maintenance-reason');
-            const dateEl = document.getElementById('maintenance-date');
+            const reasonEl = document.getElementById('reason');
+            const dateEl = document.getElementById('date');
 
             fetch(`${JSON_URL}?_t=${Date.now()}`)
                 .then(response => {
